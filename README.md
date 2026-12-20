@@ -13,6 +13,18 @@
 
 > This repository is a **case study** of my thesis. The firm, its clients, and its data are anonymized. Source code is kept private because the system was built around the firm's internal rates and templates.
 
+## Documentation
+
+This README is the summary. The full analysis and design documents are in `docs/`:
+
+| # | Document | Contents |
+|---|---|---|
+| 01 | [Business Requirements (BRD)](docs/01-BRD.md) | Background, problems, objectives and success measures, stakeholders, scope, 17 business rules |
+| 02 | [Functional Specification (FSD)](docs/02-FSD.md) | 18 functional requirements with acceptance criteria, 7 non-functional requirements, role permissions, requirements traceability matrix |
+| 03 | [Business Process](docs/03-process.md) | As-is and to-be process, gap analysis, client cycle |
+| 04 | [System Design](docs/04-system-design.md) | Use cases with 3 specifications, architecture, sequence and class diagrams, ERD, data dictionary |
+| 05 | [Testing & Evaluation](docs/05-testing.md) | 8 test scenarios with detailed results and the next test cycle |
+
 ---
 
 ## Problem
