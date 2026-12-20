@@ -1,0 +1,37 @@
+---
+title: ProposalAI — 7-step wizard, 8 AI agents, a human checkpoint after every step
+---
+flowchart TB
+    IN[/"RFP / KAK document<br/>(PDF or DOCX)"/] --> P0["<b>Program</b><br/>Python parser<br/>(pdfplumber, python-docx)"]
+    P0 --> S1["<b>1 · Extraction</b><br/>AI: Document Analyst<br/>scope, deliverables, duration, budget ceiling"]
+    S1 --> H1{{"Consultant reviews / edits"}}
+    H1 --> S2["<b>2 · Methodology</b><br/>AI: Methodology Planner<br/>+ Technique Completion"]
+    S2 --> H2{{"Consultant reviews / edits"}}
+    H2 --> S3["<b>3 · Pricing scheme</b><br/>AI: Pricing Recommendation (suggests only)<br/>Program: PricingSchemeCalculator (computes DPP, VAT 11%, WHT 23 2%)"]
+    S3 --> H3{{"Consultant picks scheme"}}
+    H3 --> S4["<b>4 · Budget (RAB)</b><br/>AI: Financial Agent derives activities & man-days<br/>Program: RabCalculator (rate × man-days, totals)"]
+    S4 --> H4{{"Consultant reviews / edits"}}
+    H4 --> S5["<b>5 · Proposal</b><br/>AI: Proposal Writer<br/>numbers read from shared context only"]
+    S5 --> H5{{"Consultant reviews / edits"}}
+    H5 --> S6["<b>6 · Pitch deck</b><br/>AI: Pitch Deck Composer"]
+    S6 --> H6{{"Consultant reviews / edits"}}
+    H6 --> S7["<b>7 · Summary</b><br/>AI: Consistency & Validation<br/>cross-checks man-days, cost, duration, deliverables"]
+    S7 --> K{"<b>Head of Division</b><br/>approves?<br/>(author cannot self-approve)"}
+    K -- "Rejected + notes" --> H5
+    K -- Approved --> OUT[/"Export: Proposal (DOCX) · RAB internal + external (XLSX) · Pitch deck (PPTX)"/]
+
+    SC[("Shared context in MariaDB<br/>single source of truth for every number")]
+    S1 -.-> SC
+    S4 -.-> SC
+    SC -.-> S5
+    SC -.-> S6
+    SC -.-> S7
+
+    classDef ai fill:#efe9fb,stroke:#6b46c1,color:#1f2933
+    classDef prog fill:#e8eef6,stroke:#1d4e89,color:#1f2933
+    classDef human fill:#e6f4ea,stroke:#2f7d4a,color:#1f2933
+    classDef io fill:#ffffff,stroke:#7b8794,color:#1f2933
+    class S1,S2,S3,S4,S5,S6,S7 ai
+    class P0,SC prog
+    class H1,H2,H3,H4,H5,H6,K human
+    class IN,OUT io
